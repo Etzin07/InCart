@@ -15,8 +15,6 @@ if (!isset($_SESSION['cpf'])) {
 $senhaCriptografada = password_hash($senha, PASSWORD_DEFAULT);
 $cpf = $_SESSION['cpf'];
 
-// Antes: string SQL montada com $cpf/$login/$senhaCriptografada direto —
-// SQL Injection. Agora com prepared statement.
 $resultado = executarSeguro(
     $server, $user, $password, $db,
     "INSERT INTO logins (cpf, login, senha) VALUES (?, ?, ?)",
@@ -24,9 +22,7 @@ $resultado = executarSeguro(
     [$cpf, $login, $senhaCriptografada]
 );
 
-// Antes, se o login já existisse (coluna é UNIQUE), o banco recusava o
-// INSERT e ninguém avisava o usuário — a página seguia como se tivesse
-// dado certo. Agora a gente detecta e avisa.
+
 if (!$resultado['ok']) {
     if ($resultado['duplicado']) {
         echo "<script>alert('Esse login já existe. Escolha outro.'); window.location='cadastro2.php';</script>";
