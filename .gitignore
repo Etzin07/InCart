@@ -1,5 +1,0 @@
-vendor/
-config/smtp.php
-app/logs/*.log
-uploads/produtos/*
-!uploads/produtos/.gitkeep

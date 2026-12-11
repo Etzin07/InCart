@@ -1,8 +1,0 @@
-# Imagens podem ser LIDAS pelo navegador, mas nada aqui dentro pode ser EXECUTADO.
-Options -Indexes
-<FilesMatch "\.(php|phtml|phar|php[0-9]|pl|py|cgi|sh|htaccess)$">
-    Require all denied
-</FilesMatch>
-<IfModule mod_php.c>
-    php_flag engine off
-</IfModule>
