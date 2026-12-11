@@ -1,0 +1,41 @@
+InCart no XAMPP
+
+1. Extraia a pasta InCart dentro do htdocs do XAMPP e inicie Apache e MySQL.
+   Abra http://localhost/InCart/. Ajuste a URL se mudar a pasta ou a porta.
+   O projeto exige PHP 8.0 ou superior com mysqli (mysqlnd) e mbstring.
+
+2. Prepare o banco com Apache e MySQL ligados. Se já usa o InCart, faça
+   backup do banco antes da atualização. No terminal, dentro da pasta InCart:
+     Linux com XAMPP: /opt/lampp/bin/php instalar_banco.php
+     Windows com XAMPP: C:\xampp\php\php.exe instalar_banco.php
+   O instalador cria o banco e carrega os produtos de exemplo em uma
+   instalação nova. Se o banco já existe, acrescenta as colunas necessárias
+   e preserva os cadastros, produtos e pedidos.
+
+   Pelo phpMyAdmin, em uma instalação nova importe DATABASE_MyAdmin.sql,
+   admin.sql e produtospadrao.sql, nessa ordem. Em um banco antigo, importe
+   atualizar_email_imagens.sql se faltarem as colunas de e-mail e imagem,
+   e atualizar_historico.sql se ainda faltar itens_pedido.nome_produto.
+   A atualização preserva o nome disponível na data da migração.
+   Ajuste app/cons.php se o seu MySQL usa outro usuário ou senha.
+
+3. E-mail local: com o site aberto em localhost, o cadastro mostra o link
+   de confirmação na caixa de demonstração da própria sessão. Use dados
+   fictícios. O modo padrão permite testar sem credenciais ou Composer.
+   Para enviar e-mails reais, altere modo para smtp em app/mail_config.php
+   e instale as dependências com composer install na pasta do projeto.
+   No Windows com XAMPP em C:\xampp, também dá para usar INSTALAR_EMAIL_XAMPP.bat.
+   Configure username, from_email, password e a base_url correta no arquivo
+   privado. Não compartilhe a senha de app. Mantenha modo smtp ao publicar.
+   Para retomar um cadastro, solicite outro link em aguardando_email.php
+   usando o CPF e o e-mail originais.
+
+4. Acesse admin_criar.php para criar o primeiro administrador e depois entre
+   em admin_login.php. O formulário aceita JPG, PNG ou WEBP de até 4 MiB.
+   No php.ini, use upload_max_filesize de pelo menos 4M e post_max_size maior
+   que esse limite, por exemplo 8M. Reinicie o Apache após editar o php.ini.
+   A pasta uploads/produtos precisa permitir escrita pelo servidor.
+
+5. Teste com dados fictícios. Adicione um produto, aumente a quantidade de
+   1 para 3 no carrinho e confira o resumo e o histórico. O site acadêmico
+   registra a opção de pagamento selecionada e simula a compra.

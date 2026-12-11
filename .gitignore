@@ -1,0 +1,4 @@
+app/mail_config.php
+/vendor/
+/uploads/produtos/*
+!uploads/produtos/.gitkeep
